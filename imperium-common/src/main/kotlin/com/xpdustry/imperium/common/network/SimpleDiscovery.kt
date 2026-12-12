@@ -23,6 +23,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlin.time.toJavaDuration
 
 @com.xpdustry.imperium.common.dependency.Inject
 class SimpleDiscovery(
@@ -37,7 +38,7 @@ class SimpleDiscovery(
 
     private val _servers: Cache<String, Discovery.Server> =
         CacheBuilder.newBuilder()
-            .expireAfterWrite(45L, TimeUnit.SECONDS)
+            .expireAfterWrite(45.seconds.toJavaDuration())
             .removalListener(DiscoveryRemovalListener())
             .build()
 
